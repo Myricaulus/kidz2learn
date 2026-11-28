@@ -24,6 +24,7 @@ public static class TaskPresentationRegistry
         Register("turbo-runde", typeof(TurboRundeView));
         Register("lese-turbo", typeof(LeseTurboView));
         Register("abc-sortieren", typeof(AbcSortierenView));
+        Register("knobelei", typeof(KnobelView));
     }
 
     public static void Register(string view, Type componentType)

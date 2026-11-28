@@ -1,0 +1,80 @@
+.lese-container {
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+    padding: 20px;
+}
+
+/* One sentence per line, tight enough that story, question and options fit on one screen. */
+.knobel-saetze ::deep .lese-satz,
+.knobel-frage ::deep .lese-satz {
+    margin: 6px auto;
+    padding: 4px 18px;
+    text-align: left;
+    font-size: clamp(1.3rem, 3.6vw, 1.9rem);
+    line-height: 1.6;
+}
+
+.knobel-frage {
+    margin: 18px 0 25px;
+}
+
+.knobel-frage ::deep .lese-satz {
+    border: 4px solid #283593;
+    font-weight: bold;
+}
+
+.lese-optionen {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.lese-option {
+    min-width: 140px;
+    min-height: 90px;
+    padding: 10px 22px;
+    font-size: clamp(1.3rem, 4vw, 1.9rem);
+    border-radius: 20px;
+    border: 3px solid #444;
+    background: #fff;
+    cursor: pointer;
+}
+
+.lese-option:hover:not(:disabled) {
+    background: #f0f0f0;
+}
+
+.lese-option-falsch {
+    background: #ffdddd;
+    border-color: #e53935;
+    opacity: 0.6;
+}
+
+.lese-option-richtig {
+    background: #ddffdd;
+    border-color: #3aa757;
+}
+
+.lese-feedback {
+    margin-top: 25px;
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.lese-feedback-richtig {
+    color: #3aa757;
+}
+
+.lese-feedback-falsch {
+    color: #e53935;
+}
+
+.lese-fortschritt {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: #555;
+    display: flex;
+    justify-content: space-around;
+}

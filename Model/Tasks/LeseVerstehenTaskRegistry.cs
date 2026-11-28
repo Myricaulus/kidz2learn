@@ -5,9 +5,11 @@ namespace Kidz2Learn.Model.Tasks;
 
 /// <summary>
 ///     Sentence-level reading comprehension ("Lesedetektiv"): judging whether a sentence makes
-///     sense, answering W-questions about a single sentence, "Wer bin ich?" riddles, and search
+///     sense, answering W-questions about a single sentence, "Wer bin ich?" riddles, generated logic stories
+///     ("Knobelgeschichten"), and search
 ///     grids (nouns among words, one mirror letter among b/d/p/q) and putting words in ABC order. Content lives in
 ///     <see cref="QuatschSaetze" /> / <see cref="WFragen" /> / <see cref="RaetselSammlung" /> /
+///     <see cref="Knobelgeschichten" /> /
 ///     <see cref="NomenSammlung" /> / <see cref="Spiegelbuchstaben" /> / <see cref="AbcSortieren" />.
 /// </summary>
 public static class LeseVerstehenTaskRegistry
@@ -136,6 +138,20 @@ public static class LeseVerstehenTaskRegistry
             }
     ];
 
+    private static readonly List<KnobelTaskDefinition> KnobelDefs =
+    [
+        .. from art in Enum.GetValues<KnobelArt>()
+            from stufe in Enumerable.Range(1, Knobelgeschichten.Stufen)
+            select new KnobelTaskDefinition
+            {
+                Skills = [Skill.ReadLogicStory],
+                DifficultyLevel = stufe,
+                View = "knobelei",
+                Generator = rng => Knobelgeschichten.Generate(art, stufe, rng)
+            }
+    ];
+
+    public static IReadOnlyList<KnobelTaskDefinition> Knobel => KnobelDefs;
     public static IReadOnlyList<QuatschTaskDefinition> Quatsch => QuatschDefs;
     public static IReadOnlyList<WFrageTaskDefinition> WFrage => WFrageDefs;
     public static IReadOnlyList<RaetselTaskDefinition> Raetsel => RaetselDefs;

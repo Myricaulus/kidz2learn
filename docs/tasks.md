@@ -152,6 +152,29 @@ Most challenge routes (`/` = `Lesedetektiv`, `/silben` = `SilbenChallenge`, `/gr
   words, pronounceable), checked against `de_50k.txt`, the Silbenhammer catalog and WordMeta;
   anything wrong either way goes in `WaveSplit/data/lese-turbo-blocklist.txt`.
 
+## Knobelgeschichten (Components/TaskViews/KnobelView.razor, Model/Lesen/Knobelgeschichten.cs)
+
+`"knobelei"`, skill `read_logic_story`: generated stories, one sentence per line, the question framed
+below, every thing / place / figure of the story as an option. Three kinds in three levels each
+(nine definitions, one group; level 2 unlocks at 25 %, level 3 at 50 % mastery):
+
+| Kind | Level 1 | Level 2 | Level 3 | Question |
+|---|---|---|---|---|
+| Wanderung (where is it) | 2 sentences | 3 | 4 | jetzt / zuerst / from level 2: "bevor X es weggebracht hat" |
+| Zuordnung (who has what) | 2 "hat" | "hat" + "kein" | 3 "kein", one with a pronoun | "Was hat X?" / "Wer hat Y?" |
+| Vergleich (who is the most) | 2, same word | 2, one turned around | 3 sentences, 4 figures | "am schnellsten / langsamsten" ... |
+
+Zuordnung starts with a line naming all figures and things. In Zuordnung and Vergleich every clue
+is needed for the solution; in Wanderung the question decides which sentence counts. The tests solve
+each story from its German text alone. Two tries: a first wrong pick locks the options for 4 s, a
+second shows the solution and moves on; half points on the second try, wrong picks cost nothing.
+`Knobelbeobachtung` logs the whole story (`art`, `stufe`, `frageArt`, `text`, `frage`); no
+reading-profile feature uses it.
+
+On the Lesedetektiv, Deutsch-Mix and Bestenmix every third task is one (`TaskHost`'s
+`SchwerpunktSkills`: the other picks leave them out, so the share is fixed, and the long-task
+spacing doesn't hold them back).
+
 ## Reading profile (Model/Merkmale/, LESE_MERKMALE.md)
 
 Recognition only (no picker changes): `TaskSessionController.RecordSuccess/RecordFailure` store

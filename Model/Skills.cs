@@ -18,6 +18,7 @@ public static class Skill
     public const string ReadMirrorLetters = "read_mirror_letters";
     public const string ReadStoryMath = "read_story_math";
     public const string ReadAbcSort = "read_abc_sort";
+    public const string ReadLogicStory = "read_logic_story";
 
     public static class Math
     {
@@ -195,6 +196,14 @@ public static class SkillRegistry
             {
                 Id = Skill.ReadAbcSort, Domain = TaskDomain.Reading, Category = "spelling", Difficulty = 2,
                 DisplayName = "ABC-Sortieren"
+            }
+        },
+        {
+            Skill.ReadLogicStory,
+            new SkillDefinition
+            {
+                Id = Skill.ReadLogicStory, Domain = TaskDomain.Reading, Category = "comprehension", Difficulty = 3,
+                DisplayName = "Knobelgeschichten"
             }
         },
         {

@@ -14,7 +14,8 @@ public static class TaskRegistry
             { typeof(WFrageTaskDefinition), AllWFrage },
             { typeof(RaetselTaskDefinition), AllRaetsel },
             { typeof(SuchRasterTaskDefinition), AllSuchRaster },
-            { typeof(AbcSortierTaskDefinition), AllAbc }
+            { typeof(AbcSortierTaskDefinition), AllAbc },
+            { typeof(KnobelTaskDefinition), AllKnobel }
         };
 
 
@@ -57,6 +58,7 @@ public static class TaskRegistry
     public static IReadOnlyList<RaetselTaskDefinition> AllRaetsel => LeseVerstehenTaskRegistry.Raetsel;
     public static IReadOnlyList<SuchRasterTaskDefinition> AllSuchRaster => LeseVerstehenTaskRegistry.SuchRaster;
     public static IReadOnlyList<AbcSortierTaskDefinition> AllAbc => LeseVerstehenTaskRegistry.Abc;
+    public static IReadOnlyList<KnobelTaskDefinition> AllKnobel => LeseVerstehenTaskRegistry.Knobel;
 
     public static IReadOnlyList<T> GetTasks<T>() where T : BaseTaskDefinition
     {

@@ -14,7 +14,7 @@ Erledigtes löschen statt abhaken.
   heißt nach den Silben. Wer eine neue Aufgabe baut, sucht ihn dort nicht.
 - **Gleiches CSS in jeder Lese-View.** `.lese-container`, `.lese-titel`, `.lese-feedback(-richtig/-falsch)`,
   `.lese-fortschritt` stehen fast gleich in vier `*.razor.css` (Scoped CSS erzwingt die Kopie);
-  `AbcSortierenView.razor.css` hat sie als `.abc-*` ein fünftes Mal. Ein gemeinsamer
+  `KnobelView.razor.css` und (als `.abc-*`) `AbcSortierenView.razor.css` haben sie auch. Ein gemeinsamer
   Rahmen (`LeseRahmen.razor` mit Titel, Feedback, Zähler) oder eine globale Datei in `wwwroot/css`
   würde reichen.
 - **Zwei-Versuche-Logik je View neu.** "Falsch → nochmal → irgendwann Auflösung" ist in Rätsel,

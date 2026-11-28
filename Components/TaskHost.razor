@@ -27,6 +27,11 @@ else if (_wartetAufTon)
     [Parameter] public IReadOnlyCollection<string>? FillerSkills { get; set; }
     [Parameter] public double FillerChance { get; set; }
 
+    // Pool in focus: every SchwerpunktJede-th task comes from it, and the other tasks leave it out,
+    // so its share is fixed - however many skills the page has.
+    [Parameter] public IReadOnlyCollection<string>? SchwerpunktSkills { get; set; }
+    private const int SchwerpunktJede = 3;
+
     [Inject(Key = "AufgabenDB")] private IndexedDb AufgabenDb { get; set; } = null!;
     [Inject] private AudioStatusService Audio { get; set; } = null!;
     [Inject] private HudStateService Hud { get; set; } = null!;
@@ -47,6 +52,9 @@ else if (_wartetAufTon)
     // The last task was a forced 💣: the next one is a normal task again, so a missed bomb isn't
     // followed by bomb after bomb.
     private bool _bombeErzwungen;
+
+    // Tasks loaded since the last one from SchwerpunktSkills.
+    private int _ohneSchwerpunkt;
 
     // Share of picks in Koop mode that leave out the reading-profile tasks (FuerLeseprofil).
     private const double KoopOhneLeseprofil = 0.8;
@@ -75,17 +83,24 @@ else if (_wartetAufTon)
         var store = NurLesenderMasteryStore.FuerAufgaben(AufgabenDb);
         var generator = new AdaptiveTaskGenerator(store, _rng);
         Func<BaseTaskDefinition, bool> playable = d => Audio.Available || !d.BrauchtTon;
-        // A forced debug task shouldn't be interrupted by fillers it can't force.
-        var pool = FillerSkills is not null && AdaptiveTaskGenerator.DebugOverride is null && _rng.NextDouble() < FillerChance
-            ? FillerSkills
+        // A forced debug task shouldn't be interrupted by fillers or the focus pool it can't force.
+        var normal = AdaptiveTaskGenerator.DebugOverride is null;
+        var schwerpunkt = SchwerpunktSkills is not null && normal && ++_ohneSchwerpunkt >= SchwerpunktJede;
+        if (schwerpunkt)
+            _ohneSchwerpunkt = 0;
+        var pool = schwerpunkt ? SchwerpunktSkills
+            : FillerSkills is not null && normal && _rng.NextDouble() < FillerChance ? FillerSkills
             : Skills;
         var bombe = Spielzeit.BrauchtBombe && !_bombeErzwungen;
         _bombeErzwungen = bombe;
         if (bombe)
             pool = Skills;
         var ohneLeseprofil = PlayMode.Koop && _rng.NextDouble() < KoopOhneLeseprofil;
-        Func<BaseTaskDefinition, bool> gesperrt = d => _lang.Gesperrt(d) || (ohneLeseprofil && d.FuerLeseprofil);
-        var chosen = await generator.TryChooseAnyAsync(pool, gesperrt, playable, bombe);
+        Func<BaseTaskDefinition, bool> gesperrt = d => _lang.Gesperrt(d) || (ohneLeseprofil && d.FuerLeseprofil) ||
+                                                       (!bombe && SchwerpunktSkills is not null &&
+                                                        d.Skills.Any(SchwerpunktSkills.Contains));
+        // The focus pool keeps its turn even when its tasks count as long.
+        var chosen = await generator.TryChooseAnyAsync(pool, schwerpunkt && !bombe ? null : gesperrt, playable, bombe);
         if (chosen is null && pool != Skills)
             chosen = await generator.TryChooseAnyAsync(Skills, gesperrt, playable);
 
