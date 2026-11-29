@@ -19,6 +19,7 @@ public static class Skill
     public const string ReadStoryMath = "read_story_math";
     public const string ReadAbcSort = "read_abc_sort";
     public const string ReadLogicStory = "read_logic_story";
+    public const string ReadArticle = "read_article";
 
     public static class Math
     {
@@ -212,6 +213,14 @@ public static class SkillRegistry
             {
                 Id = Skill.TurboRead, Domain = TaskDomain.Reading, Category = "fluency", Difficulty = 3,
                 DisplayName = "Turbo-Lesen"
+            }
+        },
+        {
+            Skill.ReadArticle,
+            new SkillDefinition
+            {
+                Id = Skill.ReadArticle, Domain = TaskDomain.Reading, Category = "grammar", Difficulty = 3,
+                DisplayName = "Artikel-Turbo"
             }
         },
         {

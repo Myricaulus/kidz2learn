@@ -4,17 +4,20 @@ using Tavenem.DataStorage;
 namespace Kidz2Learn.Entities;
 
 /// <summary>
-///     One item inside an attempt that covers several (a Lese-Turbo word, a wrongly handled
-///     search-grid tile).
+///     One item inside an attempt that covers several (a Lese-Turbo word, an Artikel-Turbo try, a
+///     wrongly handled search-grid tile).
 /// </summary>
 /// <param name="Echt">Lese-Turbo: true for a real word, false for a nonsense word.</param>
 /// <param name="Ergebnis">
 ///     "richtig", "falsch" or "zeit" (left too long) for Lese-Turbo words; "falsch-markiert" or
-///     "vergessen" for search-grid tiles.
+///     "vergessen" for search-grid tiles; "richtig", "falsch" or "uebersprungen" for Artikel-Turbo.
 /// </param>
 /// <param name="Ms">Time the item was on screen before the answer, 0 where not measured.</param>
 /// <param name="Stelle">Search-grid tiles: index in the grid, row by row. Null where not recorded.</param>
-public sealed record BeobachtungsItem(string Text, bool? Echt, string Ergebnis, int Ms, int? Stelle = null);
+/// <param name="Soll">Artikel-Turbo: "der/die" (singular/plural article) or the word class.</param>
+/// <param name="Antwort">Artikel-Turbo: what was chosen, like <paramref name="Soll" /> or "kein Nomen".</param>
+public sealed record BeobachtungsItem(string Text, bool? Echt, string Ergebnis, int Ms, int? Stelle = null,
+    string? Soll = null, string? Antwort = null);
 
 /// <summary>
 ///     The task-specific part of a <see cref="Beobachtung" />, filled in by the view that asked the

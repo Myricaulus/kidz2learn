@@ -45,3 +45,9 @@ Recording workflow for new word clips (run from the repo root, the scripts use r
 
 `WordMeta.Data` (and its `Tags`, e.g. `"g2p-v-f|..."` grapheme/phoneme tags) is what
 `SilbenTaskRegistry`'s task generators query to pick words and build distractor options.
+
+## Word classes and articles
+
+The word-class tags and `artikel-…` / `mehrdeutig` in `WordMeta.g.cs` are checked by hand (the
+Artikel-Turbo uses them, `docs/tasks.md`). Re-recording a word keeps them; a new word only gets
+spaCy's guess, so check its class and add the article by hand.

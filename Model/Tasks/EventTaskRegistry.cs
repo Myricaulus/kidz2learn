@@ -1,3 +1,4 @@
+using Kidz2Learn.Model.Lesen;
 using Kidz2Learn.Model.Tasks.TaskDefs;
 
 namespace Kidz2Learn.Model.Tasks;
@@ -34,6 +35,14 @@ public static class EventTaskRegistry
             View = "lese-turbo",
             FesteDauer = true,
             Generator = r => new EventLaunchOptions { TargetDuration = TimeSpan.FromSeconds(r.Next(20, 31)) }
+        },
+        new()
+        {
+            Skills = [Skill.ReadArticle],
+            DifficultyLevel = 3,
+            View = "artikel-turbo",
+            FesteDauer = true,
+            Generator = _ => new EventLaunchOptions { TargetDuration = ArtikelTurbo.Dauer }
         }
     ];
 

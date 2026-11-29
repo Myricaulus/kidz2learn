@@ -1,0 +1,65 @@
+@using Kidz2Learn.Model.Lesen
+@using MudBlazor
+<div class="artikel-container">
+    @switch (_phase)
+    {
+        case Phase.Start:
+            <div class="artikel-titel">🏷️ Artikel-Turbo!</div>
+            <div class="artikel-text">
+                @_sekunden Sekunden: Bei einem Nomen wählst du den Artikel für die Einzahl <b>und</b> für die
+                Mehrzahl. Sonst: Kein Nomen. Weißt du sogar die Wortart, gibt es Bonuspunkte!
+            </div>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large"
+                       StartIcon="@Icons.Material.Filled.RocketLaunch" OnClick="Start">Los!</MudButton>
+            break;
+
+        case Phase.Laeuft:
+            <MudProgressLinear Value="@RestProzent" Color="Color.Warning" Size="Size.Large" Rounded="true"
+                               Class="artikel-zeit" />
+            <div @key="_anzeigeCount" class="artikel-wort @_blitz">@_wort.Text</div>
+            <div class="artikel-spalten">
+                <div class="artikel-spalte">
+                    <div class="artikel-kopf">Einzahl</div>
+                    @foreach (var artikel in ArtikelTurbo.Artikel)
+                    {
+                        <button class="artikel-knopf @(_einzahl == artikel ? "artikel-gewaehlt" : "")"
+                                @onclick="() => WaehleEinzahl(artikel)">@artikel</button>
+                    }
+                </div>
+                <div class="artikel-spalte">
+                    <div class="artikel-kopf">Mehrzahl</div>
+                    @foreach (var artikel in ArtikelTurbo.Artikel)
+                    {
+                        <button class="artikel-knopf @(_mehrzahl == artikel ? "artikel-gewaehlt" : "")"
+                                @onclick="() => WaehleMehrzahl(artikel)">@artikel</button>
+                    }
+                </div>
+                <div class="artikel-spalte">
+                    <div class="artikel-kopf">Sonst</div>
+                    <button class="artikel-knopf artikel-kein" @onclick="() => KeinNomen(null)">Kein Nomen</button>
+                    @foreach (var (_, art, name) in ArtikelTurbo.Wortarten)
+                    {
+                        <button class="artikel-knopf artikel-wortart" @onclick="() => KeinNomen(art)">@name</button>
+                    }
+                </div>
+            </div>
+            @if (_fehlversuche >= ArtikelTurbo.FehlversucheBisUeberspringen)
+            {
+                <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="Ueberspringen"
+                           EndIcon="@Icons.Material.Filled.SkipNext">Überspringen</MudButton>
+            }
+            break;
+
+        case Phase.Ende:
+            <div class="artikel-titel">
+                @(ArtikelTurbo.Geschafft(_ersterVersuch, _geschafft, _uebersprungen) ? "Geschafft!" : "Zeit um!")
+            </div>
+            <div class="artikel-text">@_geschafft @(_geschafft == 1 ? "Wort" : "Wörter") geschafft</div>
+            @if (_wortartenGetroffen > 0)
+            {
+                <div class="artikel-text">⭐ @_wortartenGetroffen Mal die Wortart gewusst</div>
+            }
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" OnClick="Weiter">Weiter</MudButton>
+            break;
+    }
+</div>

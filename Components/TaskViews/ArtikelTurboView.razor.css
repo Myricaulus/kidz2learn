@@ -1,0 +1,99 @@
+.artikel-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 1rem;
+}
+
+.artikel-titel {
+    font-size: 2.4rem;
+    font-weight: bold;
+}
+
+.artikel-text {
+    font-size: 1.4rem;
+    text-align: center;
+    max-width: 32rem;
+}
+
+::deep .artikel-zeit {
+    width: min(500px, 90vw);
+}
+
+.artikel-wort {
+    font-size: 3.4rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 1.6rem;
+    border-radius: 12px;
+}
+
+/* Wrong: the word only shakes - nothing tells which choice it was. */
+.artikel-falsch {
+    animation: artikel-wackeln 0.4s;
+}
+
+.artikel-richtig {
+    animation: artikel-blitz 0.4s;
+}
+
+@keyframes artikel-wackeln {
+    0%, 100% { transform: none; }
+    20%, 60% { transform: translateX(-14px); }
+    40%, 80% { transform: translateX(14px); }
+}
+
+@keyframes artikel-blitz {
+    from { background: #a5d6a7; }
+    to { background: transparent; }
+}
+
+.artikel-spalten {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 13rem));
+    gap: 1rem;
+    width: 100%;
+    justify-content: center;
+    align-items: start;
+}
+
+.artikel-spalte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.artikel-kopf {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.artikel-knopf {
+    font-size: 1.6rem;
+    padding: 0.7rem 0.4rem;
+    border-radius: 12px;
+    border: 3px solid #1565c0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.artikel-gewaehlt {
+    background: #1565c0;
+    color: white;
+}
+
+.artikel-kein {
+    border-color: #6a1b9a;
+    background: #6a1b9a;
+    color: white;
+}
+
+.artikel-wortart {
+    font-size: 1.05rem;
+    padding: 0.4rem;
+    border-color: #6a1b9a;
+}

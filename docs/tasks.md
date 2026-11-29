@@ -151,6 +151,18 @@ Most challenge routes (`/` = `Lesedetektiv`, `/silben` = `SilbenChallenge`, `/gr
   swapped (`VertauschtGleich`/`VertauschtAnders`: same or changed outline, a third of the nonsense
   words, pronounceable), checked against `de_50k.txt`, the Silbenhammer catalog and WordMeta;
   anything wrong either way goes in `WaveSplit/data/lese-turbo-blocklist.txt`.
+- `ArtikelTurboView` (`"artikel-turbo"`, `EventTaskRegistry`, skill `read_article`, level 3, on the
+  Lesedetektiv): 45 s, one word in lower case. A noun needs the singular **and** the plural article
+  (the plural column offers all three as a trap); any other word "Kein Nomen", or instead its word
+  class for a bonus point (a wrong class still counts as "Kein Nomen"). A wrong answer only shakes
+  the word and clears the choice; it stays until right, and after two misses may be skipped. 2
+  points at the first attempt, else 1; the round counts as solved with >= 5 words and three quarters
+  of the finished ones right at once, else half the points (`Model/Lesen/ArtikelTurbo.cs`). Words
+  come from `WordMeta`: tag `artikel-der/die/das` on a noun, a word-class tag (`verb`, `adj`, `adv`,
+  `prep`, `pron`, `det`, `num`) on the others; `adv` and `prep` share the button "Wo-Wort". Out are nouns without an article tag (no plural, two
+  genders, also another word class) and words tagged `mehrdeutig`; a noun that is also a verb
+  ("rasen") is tagged as verb only. Every attempt and skip is a `BeobachtungsItem` with `Soll` and
+  `Antwort`; it feeds no reading-profile feature.
 
 ## Knobelgeschichten (Components/TaskViews/KnobelView.razor, Model/Lesen/Knobelgeschichten.cs)
 

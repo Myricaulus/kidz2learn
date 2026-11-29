@@ -445,14 +445,29 @@ def entry_line(e):
     taglist = ", ".join(f"\"{t}\"" for t in e["tags"])
     return f"        [\"{e['word'].replace('-','')}\"] = new WordInfo(\"{e['word']}\", \"{e['ipa']}\", {e['syllables']} , new[] {{ {taglist} }}),"
 
+POS_TAGS = {"noun", "verb", "adj", "adv", "det", "pron", "prep", "conj", "num", "number", "other"}
+
+
+def curated_tags(line):
+    """The word class, article ("artikel-der") and "mehrdeutig" tags of an existing entry, which
+    are checked by hand ("Artikel-Turbo") and outrank spaCy's guess."""
+    tags = re.search(r'new\[\] \{([^}]*)\}', line)
+    found = re.findall(r'"([^"]*)"', tags[1]) if tags else []
+    return {t for t in found if t in POS_TAGS or t.startswith("artikel-") or t == "mehrdeutig"}
+
+
 def update_charp(filedata, entries):
     """Inserts the entries at the end marker, replacing any existing entry with the same key
     (compared case-insensitively, e.g. a word listed without audio, or "Voll" vs. "voll") -
     a duplicate key would crash WordMeta's static initializer."""
     for e in entries:
         key = re.escape(e["word"].replace("-", ""))
-        filedata, removed = re.subn(rf'^\s*\["{key}"\] = new WordInfo\(.*\n', "", filedata,
-                                    flags=re.MULTILINE | re.IGNORECASE)
+        pattern = rf'^\s*\["{key}"\] = new WordInfo\(.*\n'
+        old = re.findall(pattern, filedata, flags=re.MULTILINE | re.IGNORECASE)
+        kept = curated_tags(old[-1]) if old else set()
+        if kept:
+            e["tags"] = sorted((set(e["tags"]) - POS_TAGS) | kept)
+        filedata, removed = re.subn(pattern, "", filedata, flags=re.MULTILINE | re.IGNORECASE)
         if removed:
             print(f"  ↻ {e['word']}: vorhandenen Eintrag ersetzt")
 
