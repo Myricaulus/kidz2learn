@@ -7,10 +7,12 @@ namespace Kidz2Learn.Model.Tasks;
 ///     Sentence-level reading comprehension ("Lesedetektiv"): judging whether a sentence makes
 ///     sense, answering W-questions about a single sentence, "Wer bin ich?" riddles, generated logic stories
 ///     ("Knobelgeschichten"), and search
-///     grids (nouns among words, one mirror letter among b/d/p/q) and putting words in ABC order. Content lives in
+///     grids (nouns among words, one mirror letter among b/d/p/q), putting words in ABC order and picking the
+///     right spelling of a long or short vowel ("Wie schreibt man mich?"). Content lives in
 ///     <see cref="QuatschSaetze" /> / <see cref="WFragen" /> / <see cref="RaetselSammlung" /> /
 ///     <see cref="Knobelgeschichten" /> /
-///     <see cref="NomenSammlung" /> / <see cref="Spiegelbuchstaben" /> / <see cref="AbcSortieren" />.
+///     <see cref="NomenSammlung" /> / <see cref="Spiegelbuchstaben" /> / <see cref="AbcSortieren" /> /
+///     <see cref="Vokallaenge" />.
 /// </summary>
 public static class LeseVerstehenTaskRegistry
 {
@@ -151,7 +153,20 @@ public static class LeseVerstehenTaskRegistry
             }
     ];
 
+    private static readonly List<VokalTaskDefinition> VokalDefs =
+    [
+        .. from stufe in Enumerable.Range(1, Vokallaenge.Stufen)
+            select new VokalTaskDefinition
+            {
+                Skills = [Skill.ReadVowelLength],
+                DifficultyLevel = stufe,
+                View = "vokal",
+                Generator = (rng, mastery) => Vokallaenge.Generate(stufe, mastery, rng)
+            }
+    ];
+
     public static IReadOnlyList<KnobelTaskDefinition> Knobel => KnobelDefs;
+    public static IReadOnlyList<VokalTaskDefinition> Vokal => VokalDefs;
     public static IReadOnlyList<QuatschTaskDefinition> Quatsch => QuatschDefs;
     public static IReadOnlyList<WFrageTaskDefinition> WFrage => WFrageDefs;
     public static IReadOnlyList<RaetselTaskDefinition> Raetsel => RaetselDefs;

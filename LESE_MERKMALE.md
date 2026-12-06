@@ -99,6 +99,17 @@ Reihenfolge entscheidet (`entscheidung`), und welche Wörter falsch lagen. Damit
 vergleichen: Fehler, wenn der 1. Buchstabe entscheidet, gegen Fehler, wenn erst der 2./3.
 entscheidet - ein Kind, das nur den Wortanfang ansieht, scheitert vor allem an Letzterem.
 
+"Wie schreibt man mich?" (`read_vowel_length`) speist noch kein Merkmal. Die Beobachtung hält
+pro Option fest, welche Stellen falsch sind (`fehlerart`/`fehlerarten`, in Stellenreihenfolge mit
+"+" verbunden): `laenge` = mit anderer Vokallänge gelesen, also hörbar falsch; `zeichen` = gleiche
+Länge mit anderem Dehnungszeichen; `umlaut` = e statt ä; `auslaut` = d/t, b/p, g/k am Wortende
+(wie `Fehlerart.Auslaut`); `fvw` = f/v/w; `doppelt` = einfacher statt doppelter Konsonant oder
+umgekehrt; `echt` = ein anderes echtes Wort, nur mit Rätsel. Dazu `art`, `modus` (mit Rätsel oder
+ohne) und `ton` (Wort wurde vorgespielt). Später vergleichbar: Wahl hörbar falscher gegen nur im
+Wortbild falscher Schreibweisen, je pro Mal angeboten - viele hörbare Fehler sprechen eher für
+ungenaues Hören der Vokallänge, viele Wortbild-Fehler für ein fehlendes Wortbild; ebenso, an
+welcher Art Stelle (Dehnung, Auslaut, f/v/w) das Kind am häufigsten danebengreift.
+
 ## Bekanntes aus der Zeit vor den Beobachtungen
 
 Nicht in der App, aber als Kontext: mi/im wurde 2025-11 beim Hören/Sprechen verwechselt, beim

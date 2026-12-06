@@ -20,6 +20,7 @@ public static class Skill
     public const string ReadAbcSort = "read_abc_sort";
     public const string ReadLogicStory = "read_logic_story";
     public const string ReadArticle = "read_article";
+    public const string ReadVowelLength = "read_vowel_length";
 
     public static class Math
     {
@@ -221,6 +222,14 @@ public static class SkillRegistry
             {
                 Id = Skill.ReadArticle, Domain = TaskDomain.Reading, Category = "grammar", Difficulty = 3,
                 DisplayName = "Artikel-Turbo"
+            }
+        },
+        {
+            Skill.ReadVowelLength,
+            new SkillDefinition
+            {
+                Id = Skill.ReadVowelLength, Domain = TaskDomain.Reading, Category = "spelling", Difficulty = 2,
+                DisplayName = "Wie schreibt man mich?"
             }
         },
         {

@@ -1,0 +1,40 @@
+<div class="lese-container">
+    <h2 class="lese-titel">@(_aufgabe.MitRaetsel ? "Wer bin ich? Wie schreibt man mich?" : "Welches Wort ist richtig geschrieben?")</h2>
+
+    @if (_aufgabe.MitRaetsel)
+    {
+        <div class="raetsel-hinweise">
+            @foreach (var hinweis in _aufgabe.Hinweise)
+            {
+                <LeseSatz Text="@hinweis" />
+            }
+        </div>
+    }
+    else if (_audio is not null)
+    {
+        <div class="vokal-anhoeren">
+            <button class="vokal-anhoeren-button" @onclick="Anhoeren">▶️ Anhören</button>
+        </div>
+    }
+
+    <div class="lese-optionen">
+        @foreach (var option in _aufgabe.Optionen)
+        {
+            <button class="lese-option @OptionClass(option)"
+                    disabled="@(_isProcessing || _wrongPicks.Contains(option))"
+                    @onclick="() => Pick(option)">
+                @option
+            </button>
+        }
+    </div>
+
+    @if (_feedbackText is not null)
+    {
+        <div class="lese-feedback @(_solved ? "lese-feedback-richtig" : "lese-feedback-falsch")">@_feedbackText</div>
+    }
+
+    <div class="lese-fortschritt">
+        <span>Richtig: @_correctCount</span>
+        <span>Fehler: @_wrongCount</span>
+    </div>
+</div>

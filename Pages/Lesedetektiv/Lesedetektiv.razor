@@ -3,12 +3,12 @@
 @using Kidz2Learn.Model
 
 @* Start page: sentence-level comprehension (Quatsch-Detektor, W-Fragen, Wer bin ich?), the
-   search grids (Nomen finden, Spiegelbuchstaben), ABC-Sortieren, the Lese-Turbo and the Artikel-Turbo, every third task
+   search grids (Nomen finden, Spiegelbuchstaben), ABC-Sortieren, the Lese-Turbo, the Artikel-Turbo and "Wie schreibt man mich?", every third task
    a Knobelgeschichte, with the already-mastered
    word-level Silben tasks sprinkled in at a fixed ~1-in-8 rate as a breather. *@
 <TaskHost Skills="@(new[] { Skill.ReadSentenceTruth, Skill.ReadWhQuestion, Skill.ReadRiddle, Skill.ReadNouns,
                              Skill.ReadMirrorLetters, Skill.TurboRead, Skill.ReadAbcSort, Skill.ReadLogicStory,
-                             Skill.ReadArticle })"
+                             Skill.ReadArticle, Skill.ReadVowelLength })"
           SchwerpunktSkills="@(new[] { Skill.ReadLogicStory })"
           FillerSkills="@(new[] { Skill.ReadSyllables, Skill.ReadPrecise })"
           FillerChance="0.125" />

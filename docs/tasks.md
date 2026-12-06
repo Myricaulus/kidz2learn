@@ -97,6 +97,32 @@ Most challenge routes (`/` = `Lesedetektiv`, `/silben` = `SilbenChallenge`, `/gr
   also costs points (`DifficultyInfo.Penalty`: -10 per wrong pick so far as in Silben, weighted ×1.5
   / ×0.5 / ×0.2 for 🎈 / 💪 / 💣) and makes the question word blink and play (once `wer`/`wo`/...
   are recorded) while the options stay locked for 1.6 s.
+  `VokalView` (`"vokal"`, skill `read_vowel_length`, "Wie schreibt man mich?") asks for the right
+  spelling among spellings that sound (nearly) the same (Bine, Binne, Bihne, Biene; Farat,
+  Vahrrad, Fahrrat). Words live in `Model/Lesen/Vokallaenge.cs`; the `Muster` marks every spot
+  children misspell: vowel spots `[..]` (vowel, length mark, doubled consonant after a short
+  vowel: `"B[ie]ne"`, `"Br[ill]e"`, `"K[atz]e"`) and consonant spots `{..}` (d/t, b/p, g/k at
+  the end, f/v/w, single/doubled: `"{F}[ah]{rr}[a]{d}"`, `"{V}[o]gel"`). The first vowel spot
+  gives the `VokalArt`. `Schreibweisen` combines every way to write every spot (vowel: plain, h,
+  doubled, doubled+h, ie for i, "üe" for ü, e for ä, the next consonant doubled for a short
+  reading) and names each wrong spot (`laenge`, `zeichen`, `umlaut`, `auslaut`, `fvw`,
+  `doppelt`). Generated real words (`EchteWoerter`: Beet for Bett, Hasse for Hase) are offered
+  only with the riddle, which decides; `NieAnbieten` drops rare words, names and English words
+  for good (both checked against hunspell de_DE and de_50k). Half the tasks show three riddle
+  clues first, half only the options (the word is played if recorded, "Anhören" replays it).
+  The number of options grows with the skill's mastery like in ABC-Sortieren: 3 / 4 / 5 on
+  level 1 / 2 / 3, +1 from 40 %, +2 from 60 %, +3 from 80 % (`Vokallaenge.Anzahl`), as far as
+  the word has spellings. A word that can't fill a level's options without mastery isn't on
+  that level, only on the lower ones it fills (Kuh: level 1 only). Level 1: every option one spot
+  off, one of them hearable (wrong length) where the word has one. Level 2: nothing hearable, one spot off first, two spots off when there is room.
+  Level 3: half the options one spot off, the rest any combination (Faahrraat), ck/tz words
+  included. Every kind of mistake the word allows comes once before any comes twice.
+  Points (`VokalPunkte`): 0.75 per option, plus the riddle's `LesePunkte` ×0.5; known
+  words (share right in the last 20, `SilbenLog` per word) and a wrong pick lower them like in
+  `RaetselPunkte`. The logged `fehlerart` lists the wrong spots' kinds in order
+  ("fvw+zeichen+auslaut"), see `LESE_MERKMALE.md`. The word-level `ErstleserDistraktorGenerator`
+  (read_precise) is its counterpart: it makes spellings that *sound* different and leaves out
+  exactly the ones this task is about.
   All three render sentences via `LeseSatz`, where words in `WordMeta` can be tapped to hear them
   (`WordAudio.PathFor`). Answer words without a recording yet are queued for the next recording
   session in the local, gitignored `WaveSplit/names.txt`.
