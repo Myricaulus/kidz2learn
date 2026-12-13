@@ -1,0 +1,78 @@
+@using Kidz2Learn.Model.Lesen
+<div class="memory-container">
+    @if (_phase == Phase.Ende)
+    {
+        <div class="memory-titel">Alle Paare gefunden!</div>
+        <div class="memory-text">@_zuege.Count Runden (Ziel: höchstens @_aufgabe.ZielZuege)</div>
+        <div class="memory-text">@(_zuege.Count(z => z.Richtig)) von @_zuege.Count richtig erkannt</div>
+        @if (_bonus > 0)
+        {
+            <div class="memory-text memory-bonus">Runden-Bonus: +@_bonusAnzeige Punkte</div>
+        }
+        else if (!WortMemory.Geschafft(_zuege.Count(z => !z.Richtig), _zuege.Count))
+        {
+            <div class="memory-text">Schau beim nächsten Mal noch genauer auf jeden Buchstaben!</div>
+        }
+        <button class="memory-knopf" @onclick="Weiter">Weiter</button>
+    }
+    else
+    {
+        <h2 class="memory-titel">Finde die Paare! Schau auf jeden Buchstaben.</h2>
+
+        <div class="memory-vergleich">
+            @for (var slot = 0; slot < 2; slot++)
+            {
+                var wort = slot < _slots.Count ? _slots[slot] : null;
+                <div class="memory-slot @SlotClass">
+                    @if (wort is null)
+                    {
+                        <span class="memory-slot-leer">?</span>
+                    }
+                    else
+                    {
+                        @wort
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="memory-knoepfe">
+            <button class="memory-antwort memory-gleich" disabled="@(!KannAntworten)" @onclick="() => Antwort(true)">
+                ✔ Gleich
+            </button>
+            <button class="memory-antwort memory-verschieden" disabled="@(!KannAntworten)" @onclick="() => Antwort(false)">
+                ✘ Verschieden
+            </button>
+        </div>
+
+        <div class="memory-feedback @(_letzterRichtig ? "memory-feedback-richtig" : "memory-feedback-falsch")">
+            @_feedback
+        </div>
+
+        <div class="memory-raster" style="grid-template-columns: repeat(@Spalten, minmax(0, 1fr))">
+            @for (var i = 0; i < _aufgabe.Karten.Count; i++)
+            {
+                var index = i;
+                if (_weg.Contains(index))
+                {
+                    <div class="memory-karte memory-karte-weg"></div>
+                }
+                else if (_offen.Contains(index))
+                {
+                    <button class="memory-karte memory-karte-offen">@_aufgabe.Karten[index]</button>
+                }
+                else
+                {
+                    <button class="memory-karte memory-karte-zu" disabled="@(KannAntworten)"
+                            @onclick="() => Aufdecken(index)">❓</button>
+                }
+            }
+        </div>
+
+        <div class="memory-fortschritt">
+            <span>Runde: @_zuege.Count</span>
+            <span>Paare: @(_weg.Count / 2) von @_aufgabe.Paare</span>
+            <span>Punkte: @PunkteAnzeige</span>
+        </div>
+    }
+</div>

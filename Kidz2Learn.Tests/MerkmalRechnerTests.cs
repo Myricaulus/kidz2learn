@@ -275,4 +275,95 @@ public class MerkmalRechnerTests
 
         Assert.Equal(MerkmalStatus.KeineDaten, Merkmal(profil, "M3").Status);
     }
+
+    // ---- Wörter-Memory ------------------------------------------------------------------------
+
+    /// <summary>Pairs one change apart, by kind (checked in <see cref="MemoryPaare_HaveTheirKind" />).</summary>
+    private static readonly Dictionary<Fehlerart, (string, string)> MemoryPaare = new()
+    {
+        [Fehlerart.Spiegel] = ("bomin", "domin"),
+        [Fehlerart.Vokal] = ("bomin", "bamin"),
+        [Fehlerart.Vertauschung] = ("lomin", "lomni"),
+        [Fehlerart.Vokalfolge] = ("beilon", "bielon"),
+        [Fehlerart.Formaehnlich] = ("lomin", "lonin")
+    };
+
+    [Fact]
+    public void MemoryPaare_HaveTheirKind()
+    {
+        foreach (var (art, (a, b)) in MemoryPaare)
+            Assert.Equal(art, FehlerartRechner.Bestimme(a, b));
+    }
+
+    /// <summary>
+    ///     One memory a day, stored the way the view stores it (<see cref="WortMemory.Beobachtung" />):
+    ///     every turn is two different words and the child's verdict on them.
+    /// </summary>
+    private static Beobachtung Memory(int tag, IEnumerable<(Fehlerart Art, bool Gleich)> zuege)
+    {
+        var liste = zuege.Select((z, i) =>
+        {
+            var (a, b) = MemoryPaare[z.Art];
+            return new WortMemoryZug(2 * i, 2 * i + 1, a, b, z.Gleich, 1500);
+        }).ToList();
+        var aufgabe = new WortMemoryAufgabe(2, [.. liste.Select(z => z.WortA).Distinct()],
+            [.. liste.SelectMany(z => new[] { z.WortA, z.WortB })], 10);
+        var daten = WortMemory.Beobachtung(aufgabe, liste, 0);
+        return new Beobachtung
+        {
+            Zeit = Start.AddDays(tag),
+            View = "wort-memory",
+            Skills = [Skill.ReadWordMemory],
+            Versuch = 1,
+            Richtig = WortMemory.Geschafft(liste.Count(z => !z.Richtig), liste.Count),
+            DauerMs = 120_000,
+            Werte = daten.Werte?.ToDictionary(),
+            Items = daten.Items?.ToList()
+        };
+    }
+
+    /// <summary>Each memory turns 4 pairs of every kind; the kinds in <paramref name="faellt" /> are called "gleich" in 2 of 4.</summary>
+    private static IEnumerable<Beobachtung> MemoryKind(int memories, params Fehlerart[] faellt) =>
+        Enumerable.Range(0, memories).Select(tag => Memory(tag,
+            from art in MemoryPaare.Keys
+            from i in Enumerable.Range(0, 4)
+            select (art, faellt.Contains(art) && i % 2 == 0)));
+
+    [Fact]
+    public void MemoryChildCallingMirroredPairsTheSame_ShowsSpiegeln()
+    {
+        var m3 = Merkmal(Profil(MemoryKind(5, Fehlerart.Spiegel)), "M3");
+
+        Assert.Equal(MerkmalStatus.Dafuer, m3.Status);
+        Assert.Contains(m3.Quellen, q => q.Name.StartsWith("Wörter-Memory") && q.Wert > 0.5);
+    }
+
+    [Fact]
+    public void MemoryChildCallingEiIePairsTheSame_ShowsVokalfolge_NotSpiegeln()
+    {
+        var profil = Profil(MemoryKind(5, Fehlerart.Vokalfolge));
+
+        Assert.Equal(MerkmalStatus.Dafuer, Merkmal(profil, "M7").Status);
+        Assert.NotEqual(MerkmalStatus.Dafuer, Merkmal(profil, "M3").Status);
+    }
+
+    [Fact]
+    public void MemoryChildCallingSwappedPairsTheSame_ShowsReihenfolge()
+    {
+        Assert.Equal(MerkmalStatus.Dafuer, Merkmal(Profil(MemoryKind(5, Fehlerart.Vertauschung)), "M8").Status);
+    }
+
+    [Fact]
+    public void MemoryChildTellingEveryPairApart_SpeaksAgainstSpiegeln()
+    {
+        Assert.Equal(MerkmalStatus.Dagegen, Merkmal(Profil(MemoryKind(15)), "M3").Status);
+    }
+
+    [Fact]
+    public void OneMemory_IsTooFewForSpiegeln()
+    {
+        var m3 = Merkmal(Profil([Memory(0, [(Fehlerart.Spiegel, true), (Fehlerart.Vokal, false)])]), "M3");
+
+        Assert.Equal(MerkmalStatus.KeineDaten, m3.Status);
+    }
 }

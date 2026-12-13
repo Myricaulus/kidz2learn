@@ -69,10 +69,18 @@ public static class MerkmalRechner
         new("M5", "Kurze ähnliche Wörter", "Kurze Wörter schwerer als lange", KurzeWoerter),
         new("M6", "Nicht automatisiert", "Wörter werden noch mühsam erlesen", Automatisiert),
         new("M7", "Vokalfolge (ei/ie/eu)", "Vokalpaare vertauscht oder verwechselt",
-            b => [Anziehung(b, "Hören → Schreibweise: ei/ie, eu/ei", Fehlerart.Vokalfolge, Fehlerart.Diphthong)]),
+            b =>
+            [
+                Anziehung(b, "Hören → Schreibweise: ei/ie, eu/ei", Fehlerart.Vokalfolge, Fehlerart.Diphthong),
+                MemoryGleich(b, "Wörter-Memory: ei/ie, eu/ei", Fehlerart.Vokalfolge, Fehlerart.Diphthong)
+            ]),
         new("M8", "Reihenfolge & Auslassung", "Buchstaben vertauscht, Buchstaben oder Silben ausgelassen/zugefügt",
-            b => [Anziehung(b, "Hören → Schreibweise: Buchstaben/Silben vertauscht oder ausgelassen",
-                Fehlerart.Vertauschung, Fehlerart.Silbenfolge, Fehlerart.Auslassung, Fehlerart.Einfuegung)]),
+            b =>
+            [
+                Anziehung(b, "Hören → Schreibweise: Buchstaben/Silben vertauscht oder ausgelassen",
+                    Fehlerart.Vertauschung, Fehlerart.Silbenfolge, Fehlerart.Auslassung, Fehlerart.Einfuegung),
+                MemoryGleich(b, "Wörter-Memory: Buchstaben vertauscht", Fehlerart.Vertauschung)
+            ]),
         new("M9", "Laute unterscheiden", "Ähnliche Laute (d/t, g/k) beim Hören verwechselt",
             b => [Anziehung(b, "Hören → Schreibweise: stimmhaft/stimmlos", Fehlerart.Stimmhaft)],
             "Die Nur-Hören-Aufgaben (mi/im, Reime) fehlen noch; d/t am Wortende zählt nicht (Dialekt)."),
@@ -163,6 +171,37 @@ public static class MerkmalRechner
             $"gegenüber anderen Fehlschreibungen {gewaehltRest} von {angebotenRest} ({Prozent(gewaehltRest, angebotenRest)})");
     }
 
+    /// <summary>
+    ///     Wörter-Memory turns on two words one change apart: how often the child calls them "gleich"
+    ///     when they differ by the given kinds, per time such a pair was turned, against pairs that
+    ///     differ by any other single change. Purely visual - both words stand one above the other.
+    /// </summary>
+    private static QuellenErgebnis MemoryGleich(IReadOnlyList<Beobachtung> alle, string name, params Fehlerart[] arten)
+    {
+        int nZiel = 0, kZiel = 0, nRest = 0, kRest = 0;
+        foreach (var zug in alle.Where(b => b.View == "wort-memory").SelectMany(b => b.Items ?? []))
+        {
+            if (zug.Soll is null)
+                continue;
+            var art = FehlerartRechner.Bestimme(zug.Text, zug.Soll);
+            if (art is Fehlerart.Keine or Fehlerart.Auslaut or Fehlerart.AnderesWort)
+                continue;
+            var gleich = zug.Antwort == "gleich" ? 1 : 0;
+            if (arten.Contains(art))
+            {
+                nZiel++;
+                kZiel += gleich;
+            }
+            else
+            {
+                nRest++;
+                kRest += gleich;
+            }
+        }
+
+        return Kontrast(name + " gegen andere Unterschiede", kZiel, nZiel, kRest, nRest, 0.15, "für gleich gehalten");
+    }
+
     // ---- Features ------------------------------------------------------------------------------
 
     private static List<Beobachtung> SpiegelGitter(IReadOnlyList<Beobachtung> alle) =>
@@ -195,6 +234,7 @@ public static class MerkmalRechner
     private static IEnumerable<QuellenErgebnis> Spiegeln(IReadOnlyList<Beobachtung> alle)
     {
         yield return Anziehung(alle, "Hören → Schreibweise: b/d, p/q", Fehlerart.Spiegel);
+        yield return MemoryGleich(alle, "Wörter-Memory: b/d, p/q", Fehlerart.Spiegel);
 
         // Tight grids belong to M1: crowding mistakes there aren't mirror mistakes.
         var gitter = SpiegelGitter(alle).Where(b => b.Wert("abstand") != "eng").ToList();

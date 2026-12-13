@@ -16,7 +16,7 @@ public class TaskRegistryTests
             TaskRegistry.AllArith.Count + TaskRegistry.AllSilben.Count + TaskRegistry.AllEvents.Count +
             TaskRegistry.AllQuatsch.Count + TaskRegistry.AllWFrage.Count + TaskRegistry.AllRaetsel.Count +
             TaskRegistry.AllSuchRaster.Count + TaskRegistry.AllAbc.Count + TaskRegistry.AllKnobel.Count +
-            TaskRegistry.AllVokal.Count,
+            TaskRegistry.AllVokal.Count + TaskRegistry.AllWortMemory.Count,
             TaskRegistry.All.Count);
     }
 

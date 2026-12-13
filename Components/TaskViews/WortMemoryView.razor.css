@@ -1,0 +1,163 @@
+.memory-container {
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+    padding: 16px;
+}
+
+.memory-titel {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.memory-text {
+    font-size: 1.3rem;
+    margin: 8px 0;
+}
+
+.memory-bonus {
+    color: #3aa757;
+    font-weight: bold;
+}
+
+/* The two turned words, large and one above the other, so letter lines up under letter. A plain
+   sans-serif keeps b/d/p/q true mirror images. */
+.memory-vergleich {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.memory-slot {
+    min-width: 9ch;
+    padding: 0 18px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    border-radius: 14px;
+    border: 3px solid #444;
+    background: #fff;
+    color: #222;
+}
+
+.memory-slot-leer {
+    color: #bbb;
+}
+
+.memory-slot-richtig {
+    border-color: #3aa757;
+    background: #e8f5e9;
+}
+
+.memory-slot-falsch {
+    border-color: #e53935;
+    background: #ffebee;
+}
+
+.memory-knoepfe {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.memory-antwort {
+    min-width: 9rem;
+    padding: 6px 18px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 14px;
+    border: 3px solid #444;
+    color: #fff;
+    cursor: pointer;
+}
+
+.memory-gleich {
+    background: #3aa757;
+}
+
+.memory-verschieden {
+    background: #e57c35;
+}
+
+.memory-antwort:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.memory-feedback {
+    min-height: 1.7rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.memory-feedback-richtig {
+    color: #3aa757;
+}
+
+.memory-feedback-falsch {
+    color: #e53935;
+}
+
+/* Column count comes from the grid itself (style attribute). */
+.memory-raster {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.memory-karte {
+    min-height: 52px;
+    padding: 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(1.1rem, 3.6vw, 1.6rem);
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    overflow-wrap: anywhere;
+    border-radius: 14px;
+    border: 3px solid #444;
+}
+
+.memory-karte-zu {
+    background: #5c6bc0;
+    color: #fff;
+    cursor: pointer;
+}
+
+.memory-karte-zu:disabled {
+    cursor: default;
+}
+
+.memory-karte-offen {
+    background: #fff8e1;
+    color: #222;
+    border-color: #f9a825;
+}
+
+.memory-karte-weg {
+    visibility: hidden;
+}
+
+.memory-knopf {
+    margin-top: 16px;
+    padding: 10px 28px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 14px;
+    border: 3px solid #444;
+    background: #1976d2;
+    color: #fff;
+    cursor: pointer;
+}
+
+.memory-fortschritt {
+    font-size: 1.15rem;
+    color: #555;
+    display: flex;
+    justify-content: space-around;
+}

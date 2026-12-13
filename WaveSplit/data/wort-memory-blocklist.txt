@@ -1,0 +1,34 @@
+# Wörter-Memory Sperrliste
+#
+# Ein Wort, das hier steht (Kleinschreibung, eine Zeile pro Wort), erzeugt das Wörter-Memory nie
+# als Quatschwort - zusätzlich zu den häufigen Wörtern aus de_50k.txt:
+# - Wörter, die sich für Kinder nicht eignen (auch wenn sie in de_50k fehlen).
+# - Zufallstreffer, die echte Wörter, Namen oder Orte sind und in de_50k fehlen.
+# Nach dem Ergänzen: uv run python WaveSplit/GenerateWortMemorySperre.py
+
+# Ungeeignet
+popo
+pipi
+kaka
+kake
+pups
+pupsi
+puff
+hure
+nutte
+pimmel
+pisse
+pissen
+titte
+titten
+hitler
+nackt
+nackig
+tod
+tot
+tote
+toter
+mord
+morde
+
+# Zufallstreffer

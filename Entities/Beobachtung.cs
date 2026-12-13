@@ -5,19 +5,30 @@ namespace Kidz2Learn.Entities;
 
 /// <summary>
 ///     One item inside an attempt that covers several (a Lese-Turbo word, an Artikel-Turbo try, a
-///     wrongly handled search-grid tile).
+///     wrongly handled search-grid tile, a Wörter-Memory turn).
 /// </summary>
 /// <param name="Echt">Lese-Turbo: true for a real word, false for a nonsense word.</param>
 /// <param name="Ergebnis">
 ///     "richtig", "falsch" or "zeit" (left too long) for Lese-Turbo words; "falsch-markiert" or
-///     "vergessen" for search-grid tiles; "richtig", "falsch" or "uebersprungen" for Artikel-Turbo.
+///     "vergessen" for search-grid tiles; "richtig", "falsch" or "uebersprungen" for Artikel-Turbo;
+///     "richtig" or "falsch" for Wörter-Memory turns.
 /// </param>
 /// <param name="Ms">Time the item was on screen before the answer, 0 where not measured.</param>
-/// <param name="Stelle">Search-grid tiles: index in the grid, row by row. Null where not recorded.</param>
-/// <param name="Soll">Artikel-Turbo: "der/die" (singular/plural article) or the word class.</param>
-/// <param name="Antwort">Artikel-Turbo: what was chosen, like <paramref name="Soll" /> or "kein Nomen".</param>
+/// <param name="Stelle">
+///     Search-grid tiles: index in the grid, row by row; Wörter-Memory: index of the first card
+///     turned. Null where not recorded.
+/// </param>
+/// <param name="Soll">
+///     Artikel-Turbo: "der/die" (singular/plural article) or the word class; Wörter-Memory: the word
+///     on the second card (<paramref name="Text" /> is the first).
+/// </param>
+/// <param name="Antwort">
+///     Artikel-Turbo: what was chosen, like <paramref name="Soll" /> or "kein Nomen"; Wörter-Memory:
+///     "gleich" or "verschieden".
+/// </param>
+/// <param name="Stelle2">Wörter-Memory: index of the second card turned.</param>
 public sealed record BeobachtungsItem(string Text, bool? Echt, string Ergebnis, int Ms, int? Stelle = null,
-    string? Soll = null, string? Antwort = null);
+    string? Soll = null, string? Antwort = null, int? Stelle2 = null);
 
 /// <summary>
 ///     The task-specific part of a <see cref="Beobachtung" />, filled in by the view that asked the

@@ -8,11 +8,12 @@ namespace Kidz2Learn.Model.Tasks;
 ///     sense, answering W-questions about a single sentence, "Wer bin ich?" riddles, generated logic stories
 ///     ("Knobelgeschichten"), and search
 ///     grids (nouns among words, one mirror letter among b/d/p/q), putting words in ABC order and picking the
-///     right spelling of a long or short vowel ("Wie schreibt man mich?"). Content lives in
+///     right spelling of a long or short vowel ("Wie schreibt man mich?"), and the Wörter-Memory of
+///     look-alike nonsense words. Content lives in
 ///     <see cref="QuatschSaetze" /> / <see cref="WFragen" /> / <see cref="RaetselSammlung" /> /
 ///     <see cref="Knobelgeschichten" /> /
 ///     <see cref="NomenSammlung" /> / <see cref="Spiegelbuchstaben" /> / <see cref="AbcSortieren" /> /
-///     <see cref="Vokallaenge" />.
+///     <see cref="Vokallaenge" /> / <see cref="WortMemory" />.
 /// </summary>
 public static class LeseVerstehenTaskRegistry
 {
@@ -165,7 +166,21 @@ public static class LeseVerstehenTaskRegistry
             }
     ];
 
+    private static readonly List<WortMemoryTaskDefinition> WortMemoryDefs =
+    [
+        .. from stufe in Enumerable.Range(1, WortMemory.Stufen)
+            select new WortMemoryTaskDefinition
+            {
+                Skills = [Skill.ReadWordMemory],
+                DifficultyLevel = stufe,
+                FesteDauer = true,
+                View = "wort-memory",
+                Generator = (rng, mastery) => WortMemory.Generate(stufe, mastery, rng)
+            }
+    ];
+
     public static IReadOnlyList<KnobelTaskDefinition> Knobel => KnobelDefs;
+    public static IReadOnlyList<WortMemoryTaskDefinition> Memory => WortMemoryDefs;
     public static IReadOnlyList<VokalTaskDefinition> Vokal => VokalDefs;
     public static IReadOnlyList<QuatschTaskDefinition> Quatsch => QuatschDefs;
     public static IReadOnlyList<WFrageTaskDefinition> WFrage => WFrageDefs;

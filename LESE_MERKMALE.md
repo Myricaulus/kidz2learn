@@ -57,12 +57,12 @@ sich). Zustände, nach dem auf zwei Stellen gerundeten Wert:
 |---|---|---|---|
 | M1 | Crowding | Spiegelgitter eng gegen weit gesetzt (gleiche Schriftgröße, falsche Felder, ab 8 % Unterschied; grob, ohne Zeitdruck) | Kurz-Einblendung eng/weit (Schritt 4); Fehler innen gegen am Rand des engen Gitters (Positionen werden gespeichert) |
 | M2 | Sehschärfe/Schriftgröße | – | Kurz-Einblendung klein/groß (Schritt 4) |
-| M3 | Spiegelbuchstaben | Hören→Schreibweise: Anziehung b/d, p/q; Spiegelgitter weit gesetzt, ohne Zeitdruck (eng gehört zu M1) | Bedingung "kurz eingeblendet" |
+| M3 | Spiegelbuchstaben | Hören→Schreibweise: Anziehung b/d, p/q; Spiegelgitter weit gesetzt, ohne Zeitdruck (eng gehört zu M1); Wörter-Memory: b/d, p/q für gleich gehalten | Bedingung "kurz eingeblendet" |
 | M4 | Lesen am Wortbild | Lese-Turbo: Quatschwort nah an echtem Wort gegen fernes; vertauschtes echtes Wort mit gleichem Umriss (Birne → Brine) gegen anderem (Bild → Blid), je für echt gehalten | Nachbarn gegen de_50k |
 | M5 | Kurze ähnliche Wörter | W-Frage kurzes gegen langes Fragewort; Lese-Turbo ≤4 gegen ≥6 Buchstaben | Nachbarzahl aus de_50k |
 | M6 | Nicht automatisiert | Lese-Turbo: Zeit pro Wort (1,2/1,8 s), Längeneffekt (50/150 ms pro Buchstabe) | – |
-| M7 | Vokalfolge ei/ie/eu | Anziehung Vokalfolge + Diphthong (ei→ie/eu/e/i, ie→ei, eu→ei/au, au→eu/a) | – |
-| M8 | Reihenfolge & Auslassung | Anziehung Buchstaben-/Silbenvertauschung, Buchstaben-/Silbenauslassung, Einfügung | – |
+| M7 | Vokalfolge ei/ie/eu | Anziehung Vokalfolge + Diphthong (ei→ie/eu/e/i, ie→ei, eu→ei/au, au→eu/a); Wörter-Memory: ei/ie, ei/eu/au für gleich gehalten | – |
+| M8 | Reihenfolge & Auslassung | Anziehung Buchstaben-/Silbenvertauschung, Buchstaben-/Silbenauslassung, Einfügung; Wörter-Memory: vertauschte Nachbarn für gleich gehalten | – |
 | M9 | Laute unterscheiden | Anziehung stimmhaft/stimmlos (d/t am Wortende zählt nicht: Dialekt) | Nur-Hören-Aufgaben mi/im, Reime, gleich/anders (Schritt 3) |
 | M10 | Erkennen schwächer als Erzeugen | – | "Wort sehen, Aufnahme wählen" (Schritt 3) |
 | M11 | Vorlesen hilft | W-Frage: richtig nach vorgespieltem Fragewort, gegen Zufall | – |
@@ -92,6 +92,17 @@ zweite Spiegelgitter ist eng gesetzt; ein Drittel der Lese-Turbo-Quatschwörter 
 echte Wörter, halb mit gleichem, halb mit anderem Umriss (`LeseTurboWords.VertauschtGleich`/
 `VertauschtAnders`, höchstens 3 pro vertauschtem Buchstabenpaar, damit das Kind kein Muster wie
 "tn" lernt).
+
+Wörter-Memory (`read_word_memory`): Quatschwort-Familien, deren Wörter sich um je eine Stelle
+unterscheiden (Vokal, b/d/p/q, vertauschte Nachbarn, n/m h/n f/t, ei/ie, ei/eu/au); die Arten
+verteilt der Generator gleichmäßig über jede Familie. Die beiden aufgedeckten Wörter stehen
+untereinander, es ist also reines Hinsehen, ohne Ton und ohne Zeitdruck. Quelle
+(`MerkmalRechner.MemoryGleich`): wie oft ein Paar einer Art für "gleich" gehalten wird, pro Mal
+aufgedeckt, gegen Paare mit einer anderen Einzelstelle - für M3 (b/d, p/q), M7 (ei/ie, ei/eu/au)
+und M8 (Vertauschung). Welche Paare aufgedeckt werden, bestimmt das Kind, nicht der Generator.
+Die Beobachtung hält auch Kartenlage und Reihenfolge der Züge fest; ob eine schon gesehene Karte
+wiedergefunden wird (Arbeitsgedächtnis, M17), ließe sich daraus offline nachrechnen, ist aber mit
+dem Lesen vermischt und speist M17 deshalb nicht.
 
 ABC-Sortieren (`read_abc_sort`) speist noch kein Merkmal, nur die allgemeinen (Raten, Ermüdung,
 Frust). Die Beobachtung hält aber pro Nachbarpaar fest, an welchem Buchstaben sich die

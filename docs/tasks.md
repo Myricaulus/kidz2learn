@@ -189,6 +189,26 @@ Most challenge routes (`/` = `Lesedetektiv`, `/silben` = `SilbenChallenge`, `/gr
   genders, also another word class) and words tagged `mehrdeutig`; a noun that is also a verb
   ("rasen") is tagged as verb only. Every attempt and skip is a `BeobachtungsItem` with `Soll` and
   `Antwort`; it feeds no reading-profile feature.
+- `WortMemoryView` (`"wort-memory"`, skill `read_word_memory`, levels 1-3, long task via
+  `FesteDauer`, on the Lesedetektiv and its own page `/wort-memory` "Wörter-Memory"): memory with face-down cards of look-alike nonsense words in
+  lower case. Turning two shows both words large, one above the other; the child says "Gleich" or
+  "Verschieden". A pair rightly judged "Gleich" leaves the board and stays on top until the next
+  card is turned; after any other verdict both cards turn back and the top clears at once. `Model/Lesen/WortMemory.cs` makes a new
+  family per memory: a base word from a level's letter pattern, then one change at a time to any
+  word so far, always of the kind used least yet - level 1 four letters, vowels only (tobe tobi
+  tabe tabo); level 2 five letters, also b/d/p/q, swapped neighbours and n/m, h/n, f/t; level 3 six
+  or seven with ei/ie/eu/au, also ei↔ie and ei/eu/au. Pairs grow with the skill's mastery (3-4 /
+  4-6 / 6-8, so 6-16 cards). Words follow simple German spelling (`WortMemory.Zulaessig`) and are
+  never real: WordMeta, Lese-Turbo, Silbenhammer and `Model/Lesen/WortMemorySperre.g.cs` (frequent
+  de_50k words of that shape plus `WaveSplit/data/wort-memory-blocklist.txt`, regenerate with
+  `uv run python WaveSplit/GenerateWortMemorySperre.py`). 1 point per rightly judged turn, shown
+  at once and booked with the whole memory as one attempt at the end: solved (mastery) with at
+  most a quarter of the turns wrong, then a bonus of one point per pair within `ZielZuege`
+  (2.6 turns per pair at no mastery down to 1.8 at full), half up to 1.5 times that. The
+  observation (`WortMemory.Beobachtung`) keeps the board (`karten`) and every turn as an item:
+  first and second word (`Text`/`Soll`), both card indices (`Stelle`/`Stelle2`), the verdict
+  (`Antwort` gleich/verschieden), time - enough to replay which cards were seen before (working
+  memory) offline.
 
 ## Knobelgeschichten (Components/TaskViews/KnobelView.razor, Model/Lesen/Knobelgeschichten.cs)
 
@@ -218,7 +238,7 @@ spacing doesn't hold them back).
 Recognition only (no picker changes): `TaskSessionController.RecordSuccess/RecordFailure` store
 every answer as a `Beobachtung` in IndexedDB store `Beobachtungen` (unlimited). Views pass the
 task-specific part as `BeobachtungsDaten` (target, answer, options, `MindestLeseMs` via `Lesezeit`,
-`Werte` like `frage`/`a`/`b`/`op`, `Items` for Lese-Turbo words and search-grid mistakes with their tile index); the
+`Werte` like `frage`/`a`/`b`/`op`, `Items` for Lese-Turbo words, search-grid mistakes with their tile index and Wörter-Memory turns); the
 controller adds attempt, duration, audio replays (`NoteVorgespielt`) and words tapped in `LeseSatz`
 (`NoteAngetippt`). The telemetry carries the same object. Generators spread the compared
 conditions evenly themselves: `read_precise` picks a `Distraktorart` first, then a word that has it

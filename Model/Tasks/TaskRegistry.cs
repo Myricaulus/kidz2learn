@@ -16,7 +16,8 @@ public static class TaskRegistry
             { typeof(SuchRasterTaskDefinition), AllSuchRaster },
             { typeof(AbcSortierTaskDefinition), AllAbc },
             { typeof(KnobelTaskDefinition), AllKnobel },
-            { typeof(VokalTaskDefinition), AllVokal }
+            { typeof(VokalTaskDefinition), AllVokal },
+            { typeof(WortMemoryTaskDefinition), AllWortMemory }
         };
 
 
@@ -61,6 +62,7 @@ public static class TaskRegistry
     public static IReadOnlyList<AbcSortierTaskDefinition> AllAbc => LeseVerstehenTaskRegistry.Abc;
     public static IReadOnlyList<KnobelTaskDefinition> AllKnobel => LeseVerstehenTaskRegistry.Knobel;
     public static IReadOnlyList<VokalTaskDefinition> AllVokal => LeseVerstehenTaskRegistry.Vokal;
+    public static IReadOnlyList<WortMemoryTaskDefinition> AllWortMemory => LeseVerstehenTaskRegistry.Memory;
 
     public static IReadOnlyList<T> GetTasks<T>() where T : BaseTaskDefinition
     {

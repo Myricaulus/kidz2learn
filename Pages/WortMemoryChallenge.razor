@@ -1,0 +1,6 @@
+@page "/wort-memory"
+@using Kidz2Learn.Components
+@using Kidz2Learn.Model
+
+@* Wörter-Memory only, one memory after the other. It also turns up on the Lesedetektiv. *@
+<TaskHost Skills="@(new[] { Skill.ReadWordMemory })" />
